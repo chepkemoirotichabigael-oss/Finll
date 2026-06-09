@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIXX BY YAS - Online Loan Application Tanzania</title>
+    <style>
+        /* Base Reset & Styling */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #0056b3;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0056b3;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #002d62;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border-top: 6px solid #0056b3;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-header h1 {
+            color: #002d62;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Progress Steps Bar */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            background: #f8fafd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e8f5;
+        }
+
+        .step {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a0aec0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .step.active {
+            color: #0056b3;
+        }
+
+        .step.completed {
+            color: #2b6cb0;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eef2f8;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #002d62;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: #0056b3;
+            border-radius: 2px;
+        }
+
+        /* Form Grid Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        /* Input Controls */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #333;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: #777;
+            margin-top: -4px;
+        }
+
+        /* Prefix Wrapper for Currency/Phone */
+        .input-prefix-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            pointer-events: none;
+        }
+
+        .input-prefix-wrapper input {
+            padding-left: 55px;
+        }
+
+        /* PIN Verification Inputs Interface */
+        .pin-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .pin-input {
+            width: 50px;
+            height: 55px;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #002d62;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+        }
+
+        /* Terms and Consent Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-weight: 500;
+            font-size: 13.5px;
+            color: #555;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .form-actions {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: #003d82;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .resend-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resend-link:hover {
+            text-decoration: underline;
+        }
+
+        /* UI Management Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 13px;
+            margin-top: 50px;
+            border-top: 1px solid #e1e8f5;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">MIXX <span>BY YAS</span></a>
+            <div class="tagline">Tanzania Digital Credit Platform</div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="main-container">
+        
+        <div class="form-card">
+            
+            <div class="form-header">
+                <h1 id="main-title">Loan Application Form</h1>
+                <p id="main-description">Please provide your accurate information below to process your credit request securely.</p>
+            </div>
+
+            <!-- Visual Steps Summary -->
+            <div class="steps-indicator">
+                <span class="step active" id="step-1-indicator">1. Application Profile</span>
+                <span class="step" id="step-2-indicator">2. PIN Verification</span>
+            </div>
+
+            <!-- STAGE 1: Standard Application Form -->
+            <form id="application-form" onsubmit="handleApplicationSubmit(event)">
+                
+                <!-- Section 1: Personal Details -->
+                <div class="form-section">
+                    <div class="section-title">Personal Information</div>
+                    <div class="form-grid">
+                        
+                        <div class="form-group">
+                            <label for="first-name">First Name (as per ID)</label>
+                            <input type="text" id="first-name" required placeholder="e.g. Juma">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last-name">Last Name (as per ID)</label>
+                            <input type="text" id="last-name" required placeholder="e.g. Ali">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="text" id="dob" required placeholder="DD/MM/YYYY">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Mobile Phone Number</label>
+                            <div class="input-prefix-wrapper">
+                                <span class="input-prefix">+255</span>
+                                <input type="tel" id="phone" required placeholder="712345678" pattern="[0-9]{9}">
+                            </div>
+                            <span class="input-hint">Enter your primary mobile money number (Vodacom, Tigo, Airtel, Halotel)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required placeholder="juma.ali@example.com">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 2: National Identification Details -->
+                <div class="form-section">
+                    <div class="section-title">Identification & Residency</div>
+                    <div class="form-grid">
+                        
+                        <div class="form-group full-width">
+                            <label for="nida-number">NIDA National ID Number (NIN)</label>
+                            <input type="text" id="nida-number" required placeholder="e.g. 19900101-XXXXX-XXXXX-XX" pattern="[0-9]{20}">
+                            <span class="input-hint">Your standard 20-digit National Identification Number issued by NIDA</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="region">Region of Residence</label>
+                            <select id="region" required>
+                                <option value="" disabled selected>Select Region</option>
+                                <option value="dar-es-salaam">Dar es Salaam</option>
+                                <option value="arusha">Arusha</option>
+                                <option value="mwanza">Mwanza</option>
+                                <option value="dodoma">Dodoma</option>
+                                <option value="mbeya">Mbeya</option>
+                                <option value="morogoro">Morogoro</option>
+                                <option value="tanga">Tanga</option>
+                                <option value="kilimanjaro">Kilimanjaro</option>
+                                <option value="other">Other Region</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="district">District / Ward</label>
+                            <input type="text" id="district" required placeholder="e.g. Kinondoni">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 3: Financial & Employment Information -->
+                <div class="form-section">
+                    <div class="section-title">Financial & Loan Profile</div>
+                    <div class="form-grid">
+                        
+                        <div class="form-group">
+                            <label for="employment">Employment Status</label>
+                            <select id="employment" required>
+                                <option value="" disabled selected>Select Status</option>
+                                <option value="salaried">Salaried Employee</option>
+                                <option value="self-employed">Self-Employed / Businessman</option>
+                                <option value="freelancer">Freelancer / Contractual</option>
+                                <option value="student">Student</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="income">Monthly Income</label>
+                            <div class="input-prefix-wrapper">
+                                <span class="input-prefix">TZS</span>
+                                <input type="number" id="income" required placeholder="e.g. 500000" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loan-amount">Requested Loan Amount</label>
+                            <div class="input-prefix-wrapper">
+                                <span class="input-prefix">TZS</span>
+                                <input type="number" id="loan-amount" required placeholder="e.g. 100000" min="10000">
+                            </div>
+                            <span class="input-hint">Min: TZS 10,000 | Max: TZS 2,000,000</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loan-term">Loan Repayment Term</label>
+                            <select id="loan-term" required>
+                                <option value="" disabled selected>Select Duration</option>
+                                <option value="14-days">14 Days</option>
+                                <option value="30-days">30 Days</option>
+                                <option value="60-days">60 Days</option>
+                                <option value="90-days">90 Days</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Terms and Declaration Checkbox -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I hereby declare that the information provided is correct. I authorize <strong>MIXX BY YAS</strong> to verify my identity and credit history via NIDA and registered credit reference bureaus in Tanzania.
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Continue to Verification</button>
+                </div>
+
+            </form>
+
+            <!-- STAGE 2: PIN / OTP Verification Screen (Initially Hidden) -->
+            <form id="verification-screen" class="hidden" onsubmit="handleVerificationSubmit(event)">
+                <div class="form-section" style="text-align: center; border-bottom: none;">
+                    <div style="font-size: 50px; margin-bottom: 15px;">📱</div>
+                    <p style="margin-bottom: 20px; color: #4a5568;">
+                        We have sent a 4-digit verification secure PIN to your phone number <strong id="display-phone-number">+255 (0) ...</strong> via SMS.
+                    </p>
+                    
+                    <div class="pin-wrapper">
+                        <input type="text" class="pin-input" maxlength="1" required pattern="[0-9]" oninput="moveNext(this, 'p2')" id="p1">
+                        <input type="text" class="pin-input" maxlength="1" required pattern="[0-9]" oninput="moveNext(this, 'p3')" id="p2">
+                        <input type="text" class="pin-input" maxlength="1" required pattern="[0-9]" oninput="moveNext(this, 'p4')" id="p3">
+                        <input type="text" class="pin-input" maxlength="1" required pattern="[0-9]" oninput="handlePinDone(this)" id="p4">
+                    </div>
+
+                    <p class="input-hint" style="margin-top: 10px;">Please enter the PIN to authorize your identity tracking matching profile.</p>
+                    
+                    <div class="form-actions" style="margin-top: 40px;">
+                        <button type="submit" class="btn-submit">Verify & Complete Application</button>
+                        <br>
+                        <a href="#" class="resend-link" onclick="alert('A new security PIN has been resent to your mobile device.'); return false;">Resend Security PIN</a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MIXX BY YAS Finance Ltd. All Rights Reserved.</p>
+        <p style="margin-top: 5px; font-size: 12px; color: #aaa;">Regulated digital credit provider in compliance with Tanzanian microfinance regulations.</p>
+    </footer>
+
+    <!-- Verification Logic Interactivity Script -->
+    <script>
+        // Progress Steps & Layout Controller
+        function handleApplicationSubmit(e) {
+            e.preventDefault();
+            
+            // Extract the user phone safely for contextual display
+            const phoneInput = document.getElementById('phone').value;
+            document.getElementById('display-phone-number').innerText = '+255 ' + phoneInput;
+
+            // Transition UI Headers
+            document.getElementById('main-title').innerText = 'Security Verification';
+            document.getElementById('main-description').innerText = 'Verify your device connection parameters to finish processing.';
+            
+            // Switch Step Classes 
+            document.getElementById('step-1-indicator').classList.remove('active');
+            document.getEl
